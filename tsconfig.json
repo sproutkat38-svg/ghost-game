@@ -1,0 +1,85 @@
+# Как задеплоить игру на Vercel через GitHub
+
+## Шаг 1 — Установить необходимое
+Скачай и установи:
+- **Node.js** → https://nodejs.org (версия 18 или выше)
+- **Git** → https://git-scm.com
+
+---
+
+## Шаг 2 — Распаковать архив
+Распакуй `game-fixed.zip` в любую папку, например `~/Documents/ghost-game`
+
+---
+
+## Шаг 3 — Загрузить на GitHub
+
+### 3.1 Создай репозиторий
+1. Зайди на https://github.com
+2. Нажми **New repository** (зелёная кнопка)
+3. Название: `ghost-game` (или любое другое)
+4. Оставь **Private** или **Public** — на твой выбор
+5. Нажми **Create repository**
+6. Скопируй URL репозитория — он будет вида `https://github.com/ТВО_ИМЯ/ghost-game.git`
+
+### 3.2 Отправь файлы
+Открой терминал (на Mac — Terminal, на Windows — PowerShell), перейди в папку с игрой:
+
+```bash
+cd ~/Documents/ghost-game
+```
+
+Затем выполни по очереди:
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/ТВО_ИМЯ/ghost-game.git
+git push -u origin main
+```
+
+> Замени `ТВО_ИМЯ/ghost-game` на реальный URL твоего репозитория.
+
+После этого файлы появятся на GitHub — можешь обновить страницу и проверить.
+
+---
+
+## Шаг 4 — Запустить на Vercel
+
+1. Зайди на https://vercel.com и нажми **Sign Up** → войди через GitHub
+2. Нажми **Add New → Project**
+3. Выбери репозиторий `ghost-game` и нажми **Import**
+4. Настройки оставь по умолчанию — Vercel сам определит Next.js
+5. Нажми **Deploy**
+
+Через 1-2 минуты игра будет доступна по адресу вида:
+```
+https://ghost-game-ТВО_ИМЯ.vercel.app
+```
+
+---
+
+## Шаг 5 — Обновить игру в будущем
+
+Если захочешь внести изменения — просто сохрани файлы и выполни:
+
+```bash
+git add .
+git commit -m "Описание изменений"
+git push
+```
+
+Vercel автоматически пересоберёт и обновит сайт.
+
+---
+
+## Локальный запуск (для проверки на своём компьютере)
+
+```bash
+npm install
+npm run dev
+```
+
+Открой http://localhost:3000
